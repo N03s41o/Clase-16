@@ -1,0 +1,25 @@
+# Sistema de Búsqueda de Hospedajes - Walkthrough
+
+He completado la creación del sistema solicitado. El proyecto incluye un potente procesador de datos en Python y una interfaz web premium.
+
+## Componentes Implementados
+
+### 1. Procesamiento de Datos (Python)
+- **Script:** [procesar_estados.py](file:///C:/Users/lolo3/Desktop/Clase%2016/procesar_estados.py)
+- **Funcionalidad:** Lee `Estados.txt`, calcula el **Costo Total** base en (Alojamiento * Días + Transporte) y genera el archivo estructurado [resultado.txt](file:///C:/Users/lolo3/Desktop/Clase%2016/resultado.txt).
+
+### 2. Interfaz Premium (HTML/CSS)
+- **Archivos:** [index.html](file:///C:/Users/lolo3/Desktop/Clase%2016/index.html) y [style.css](file:///C:/Users/lolo3/Desktop/Clase%2016/style.css).
+- **Diseño:** Estética moderna con modo oscuro, tarjetas dinámicas con "glassmorphism", animaciones suaves y un buscador reactivo.
+
+## Resultados Visuales
+
+![Captura de pantalla de la interfaz premium](file:///C:/Users/lolo3/.gemini/antigravity/brain/c4e0225b-4778-486b-a96f-667fe76102cf/accommodation_system_demo_1776384494927.webp)
+
+> [!TIP]
+> **Nota sobre CORS:** Debido a las restricciones de seguridad de los navegadores modernos, para que la página cargue los datos de `resultado.txt` correctamente desde un archivo local, se recomienda abrir la carpeta en un servidor local (por ejemplo, usando la extensión "Live Server" en VS Code o ejecutando `python -m http.server 8000` en la terminal).
+
+## Verificación Realizada
+- [x] Script de Python procesó con éxito 32 estados.
+- [x] El archivo `resultado.txt` se generó en formato JSON válido.
+- [x] El diseño web fue validado visualmente y es altamente interactivo.

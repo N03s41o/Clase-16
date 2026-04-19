@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospedajes Pro - Buscador de Estancias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hospedajes Pro</h1>
+            <p class="subtitle">Encuentra tu próximo destino con análisis de costos en tiempo real</p>
+        </header>
+
+        <main>
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" placeholder="Busca por estado o temperatura..." autocomplete="off">
+                </div>
+            </div>
+
+            <div id="loader" class="loader">Analizando datos de estados...</div>
+            <div id="resultsGrid" class="results-grid"></div>
+        </main>
+    </div>
+
+    <script>
+        let allStates = [];
+
+        async function fetchResults() {
+            const loader = document.getElementById('loader');
+            const grid = document.getElementById('resultsGrid');
+            
+            try {
+                const response = await fetch('resultado.txt');
+                if (!response.ok) throw new Error('No se pudo cargar el archivo de resultados.');
+                
+                allStates = await response.json();
+                loader.style.display = 'none';
+                renderStates(allStates);
+            } catch (error) {
+                loader.innerHTML = `Error: ${error.message}. Asegúrate de ejecutar el script de Python primero.`;
+                console.error(error);
+            }
+        }
+
+        function renderStates(states) {
+            const grid = document.getElementById('resultsGrid');
+            grid.innerHTML = '';
+
+            if (states.length === 0) {
+                grid.innerHTML = '<p class="loader">No se encontraron resultados para tu búsqueda.</p>';
+                return;
+            }
+
+            states.forEach((state, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${index * 0.05}s`;
+
+                card.innerHTML = `
+                    <h3>${state.Estado}</h3>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Temperatura</span>
+                            <span class="stat-value">${state.Temperatura}°C</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Humedad</span>
+                            <span class="stat-value">${state.Humedad}%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Días Promedio</span>
+                            <span class="stat-value">${state.Dias_Promedio}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Traslado</span>
+                            <span class="stat-value">${state.Tiempo_Traslado}h</span>
+                        </div>
+                    </div>
+                    <div class="total-cost">
+                        <span class="cost-label">Costo Total</span>
+                        <span class="cost-amount">$${Math.round(state.Costo_Total).toLocaleString()}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Buscador reactivo
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = allStates.filter(s => 
+                s.Estado.toLowerCase().includes(searchTerm) || 
+                s.Temperatura.toString().includes(searchTerm)
+            );
+            renderStates(filtered);
+        });
+
+        // Inicializar
+        fetchResults();
+    </script>
+</body>
+</html>
